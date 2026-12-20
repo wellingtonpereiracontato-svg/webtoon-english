@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The New Neighbor — teste de áudio | Webtoon English</title>
+<style>
+  body{font-family:system-ui,sans-serif;background:#111;color:#f5f0e8;margin:0;padding:16px}
+  main{max-width:720px;margin:0 auto}
+  h1{font-size:20px} #quadro{opacity:.8}
+  img{width:100%;height:auto;border-radius:12px;display:block}
+  .botoes{display:flex;gap:10px;margin-top:14px}
+  button{flex:1;padding:14px;font-size:16px;border:0;border-radius:10px;background:#e4572e;color:#fff;cursor:pointer}
+  button.sec{background:#333}
+  button:disabled{opacity:.4}
+  #erro{color:#ff9c9c;min-height:1.2em}
+</style>
+</head>
+<body>
+<main>
+  <h1>The New Neighbor — Maple Residence</h1>
+  <p id="quadro">Quadro 1 de 5</p>
+  <img id="img" src="episodios/the-new-neighbor/panel-01.jpg" alt="Quadro 1">
+  <audio id="audio" src="episodios/the-new-neighbor/audio-01.mp3" preload="auto"></audio>
+  <p id="erro"></p>
+  <div class="botoes">
+    <button class="sec" id="voltar">Voltar</button>
+    <button id="ouvir">▶ Ouvir</button>
+    <button id="proximo">Próximo ▶</button>
+  </div>
+</main>
+<script>
+  let atual = 1; const total = 5;
+  const img = document.getElementById('img');
+  const audio = document.getElementById('audio');
+  const quadro = document.getElementById('quadro');
+  const erro = document.getElementById('erro');
+  function mostrar(n, tocar) {
+    atual = Math.min(total, Math.max(1, n));
+    const num = String(atual).padStart(2, '0');
+    img.src = 'episodios/the-new-neighbor/panel-' + num + '.jpg';
+    img.alt = 'Quadro ' + atual;
+    audio.src = 'episodios/the-new-neighbor/audio-' + num + '.mp3';
+    quadro.textContent = 'Quadro ' + atual + ' de ' + total;
+    erro.textContent = '';
+    document.getElementById('voltar').disabled = atual === 1;
+    document.getElementById('proximo').disabled = atual === total;
+    if (tocar) audio.play().catch(() => erro.textContent = 'Não tocou neste aparelho — me avisa.');
+  }
+  audio.addEventListener('error', () => erro.textContent = 'Erro no áudio deste quadro — não é voz do aparelho, é falha mesmo.');
+  document.getElementById('ouvir').onclick = () => { audio.currentTime = 0; audio.play().catch(() => erro.textContent = 'Não tocou neste aparelho — me avisa.'); };
+  document.getElementById('proximo').onclick = () => mostrar(atual + 1, true);
+  document.getElementById('voltar').onclick = () => mostrar(atual - 1, false);
+  mostrar(1, false);
+</script>
+</body>
+</html>
